@@ -5,15 +5,22 @@
 {% block content %}
 
 <div class="page-heading">
+
     <div>
         <h2>Categories</h2>
         <p>Organise your products into categories.</p>
     </div>
 
-    <a href="{% url 'inventory:category_create' %}" class="btn btn-primary">
-        <i class="fa-solid fa-plus"></i> Add Category
-    </a>
+    {% if user.is_superuser or user.profile.role == "ADMIN" or user.profile.role == "OWNER" %}
+
+        <a href="{% url 'inventory:category_create' %}" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Add Category
+        </a>
+
+    {% endif %}
+
 </div>
+
 
 <div class="table-card">
 
@@ -22,22 +29,33 @@
         <table class="table align-middle">
 
             <thead>
+
                 <tr>
                     <th>Category Name</th>
                     <th>Description</th>
                     <th>Total Products</th>
-                    <th>Actions</th>
+
+                    {% if user.is_superuser or user.profile.role == "ADMIN" or user.profile.role == "OWNER" %}
+                        <th>Actions</th>
+                    {% endif %}
                 </tr>
+
             </thead>
+
 
             <tbody>
 
                 {% for category in categories %}
 
                 <tr>
-                    <td><strong>{{ category.category_name }}</strong></td>
 
-                    <td>{{ category.description|default:"No description" }}</td>
+                    <td>
+                        <strong>{{ category.category_name }}</strong>
+                    </td>
+
+                    <td>
+                        {{ category.description|default:"No description" }}
+                    </td>
 
                     <td>
                         <span class="status-badge info">
@@ -45,33 +63,53 @@
                         </span>
                     </td>
 
+                    {% if user.is_superuser or user.profile.role == "ADMIN" or user.profile.role == "OWNER" %}
+
                     <td>
+
                         <div class="action-buttons">
 
                             <a href="{% url 'inventory:category_edit' category.pk %}"
-                               class="btn btn-sm btn-light">
+                               class="btn btn-sm btn-light"
+                               title="Edit Category">
+
                                 <i class="fa-solid fa-pen"></i>
+
                             </a>
 
-                            <form method="POST"
-                                  action="{% url 'inventory:category_delete' category.pk %}"
-                                  onsubmit="return confirm('Delete this category?');">
-                                {% csrf_token %}
+                            {% if user.is_superuser or user.profile.role == "ADMIN" %}
 
-                                <button type="submit" class="btn btn-sm btn-light text-danger">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </form>
+                                <form method="POST"
+                                      action="{% url 'inventory:category_delete' category.pk %}"
+                                      onsubmit="return confirm('Delete this category?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-light text-danger"
+                                            title="Delete Category">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
 
                         </div>
+
                     </td>
+
+                    {% endif %}
+
                 </tr>
 
                 {% empty %}
 
                 <tr>
                     <td colspan="4" class="text-center py-4">
-                        No categories available. Add your first category.
+                        No categories available.
                     </td>
                 </tr>
 

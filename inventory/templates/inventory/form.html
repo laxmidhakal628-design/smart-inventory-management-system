@@ -1,60 +1,86 @@
-{% extends "inventory/base.html" %}
-
-{% block title %}{{ title }} | SmartStock{% endblock %}
+{% extends 'inventory/base.html' %}
 
 {% block content %}
 
-<div class="page-heading">
-    <div>
-        <h2>{{ title }}</h2>
-        <p>Enter the information below.</p>
-    </div>
+<div class="form-page-wrapper">
 
-    <a href="{% url back_url %}" class="btn btn-light">
-        <i class="fa-solid fa-arrow-left"></i> Back
-    </a>
-</div>
-
-<div class="form-card">
-
-    <form method="POST">
-        {% csrf_token %}
-
-        {% if form.non_field_errors %}
-            <div class="alert alert-danger">
-                {{ form.non_field_errors }}
-            </div>
-        {% endif %}
-
-        {% for field in form %}
-            <div class="form-group">
-                <label for="{{ field.id_for_label }}">
-                    {{ field.label }}
-                </label>
-
-                {{ field }}
-
-                {% if field.help_text %}
-                    <small class="text-muted">{{ field.help_text }}</small>
-                {% endif %}
-
-                {% for error in field.errors %}
-                    <small class="text-danger">{{ error }}</small>
-                {% endfor %}
-            </div>
-        {% endfor %}
-
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">
-                <i class="fa-solid fa-floppy-disk"></i> Save
-            </button>
-
-            <a href="{% url back_url %}" class="btn btn-light">
-                Cancel
-            </a>
+    <div class="form-heading">
+        <div>
+            <span class="form-page-label">MANAGEMENT</span>
+            <h2>{{ title }}</h2>
+            <p>Enter the information below to continue.</p>
         </div>
 
-    </form>
+        <a href="javascript:history.back()" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="modern-form-card">
+
+        <div class="form-card-header">
+            <div class="form-icon">
+                <i class="fas fa-edit"></i>
+            </div>
+
+            <div>
+                <h4>Form Details</h4>
+                <p>Please complete the required information.</p>
+            </div>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="modern-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error-message">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="modern-form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+
+                        {% if field.field.required %}
+                            <span class="required-star">*</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="field-help">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="save-button">
+                    <i class="fas fa-save"></i>
+                    Save
+                </button>
+
+                <a href="javascript:history.back()" class="cancel-button">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="form-footer-note">
+        <i class="fas fa-shield-alt"></i>
+        Your information is securely managed by SmartStock.
+    </div>
 
 </div>
 

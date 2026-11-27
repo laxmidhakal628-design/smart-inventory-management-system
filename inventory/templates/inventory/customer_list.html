@@ -5,6 +5,7 @@
 {% block content %}
 
 <div class="page-heading">
+
     <div>
         <h2>Customers</h2>
         <p>Manage your customer information.</p>
@@ -13,7 +14,9 @@
     <a href="{% url 'inventory:customer_create' %}" class="btn btn-primary">
         <i class="fa-solid fa-user-plus"></i> Add Customer
     </a>
+
 </div>
+
 
 <div class="table-card">
 
@@ -34,57 +37,84 @@
 
     </form>
 
+
     <div class="table-responsive">
 
         <table class="table align-middle">
 
             <thead>
+
                 <tr>
                     <th>Customer</th>
                     <th>Phone</th>
                     <th>Email</th>
-                    <th>Actions</th>
+
+                    {% if user.is_superuser or user.profile.role == "ADMIN" or user.profile.role == "OWNER" or user.profile.role == "STAFF" %}
+                        <th>Actions</th>
+                    {% endif %}
+
                 </tr>
+
             </thead>
+
 
             <tbody>
 
                 {% for customer in customers %}
 
                 <tr>
-                    <td><strong>{{ customer.name }}</strong></td>
+
+                    <td>
+                        <strong>{{ customer.name }}</strong>
+                    </td>
+
                     <td>{{ customer.phone|default:"-" }}</td>
+
                     <td>{{ customer.email|default:"-" }}</td>
 
                     <td>
+
                         <div class="action-buttons">
 
                             <a href="{% url 'inventory:customer_edit' customer.pk %}"
-                               class="btn btn-sm btn-light">
+                               class="btn btn-sm btn-light"
+                               title="Edit Customer">
+
                                 <i class="fa-solid fa-pen"></i>
+
                             </a>
 
-                            <form method="POST"
-                                  action="{% url 'inventory:customer_delete' customer.pk %}"
-                                  onsubmit="return confirm('Delete this customer?');">
+                            {% if user.is_superuser or user.profile.role == "ADMIN" or user.profile.role == "OWNER" %}
 
-                                {% csrf_token %}
+                                <form method="POST"
+                                      action="{% url 'inventory:customer_delete' customer.pk %}"
+                                      onsubmit="return confirm('Delete this customer?');">
 
-                                <button type="submit" class="btn btn-sm btn-light text-danger">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
+                                    {% csrf_token %}
 
-                            </form>
+                                    <button type="submit"
+                                            class="btn btn-sm btn-light text-danger"
+                                            title="Delete Customer">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
 
                         </div>
+
                     </td>
+
                 </tr>
 
                 {% empty %}
 
                 <tr>
                     <td colspan="4" class="text-center py-4">
-                        No customers found. Add your first customer.
+                        No customers found.
                     </td>
                 </tr>
 

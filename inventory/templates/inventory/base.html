@@ -37,60 +37,77 @@
             </div>
         </div>
 
-       <div class="sidebar-menu">
+        <div class="sidebar-menu">
 
-    <p class="menu-heading">MAIN MENU</p>
+            <p class="menu-heading">MAIN MENU</p>
 
-    <a href="{% url 'inventory:dashboard' %}" class="menu-link">
-        <i class="fa-solid fa-chart-pie"></i>
-        <span>Dashboard</span>
-    </a>
+            <a href="{% url 'inventory:dashboard' %}" class="menu-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
 
-    <a href="{% url 'inventory:product_list' %}" class="menu-link">
-        <i class="fa-solid fa-box"></i>
-        <span>Products</span>
-    </a>
+            <a href="{% url 'inventory:product_list' %}" class="menu-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Products</span>
+            </a>
 
-    <a href="{% url 'inventory:category_list' %}" class="menu-link">
-        <i class="fa-solid fa-layer-group"></i>
-        <span>Categories</span>
-    </a>
+            <a href="{% url 'inventory:category_list' %}" class="menu-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
 
-    <a href="{% url 'inventory:inventory_list' %}" class="menu-link">
-        <i class="fa-solid fa-warehouse"></i>
-        <span>Inventory</span>
-    </a>
+            <a href="{% url 'inventory:inventory_list' %}" class="menu-link">
+                <i class="fa-solid fa-warehouse"></i>
+                <span>Inventory</span>
+            </a>
 
-    <p class="menu-heading mt-4">SALES MANAGEMENT</p>
+            <p class="menu-heading mt-4">SALES MANAGEMENT</p>
 
-    <a href="{% url 'inventory:sales_list' %}" class="menu-link">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span>Sales</span>
-    </a>
+            <a href="{% url 'inventory:sales_list' %}" class="menu-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Sales</span>
+            </a>
 
-    <a href="{% url 'inventory:customer_list' %}" class="menu-link">
-        <i class="fa-solid fa-users"></i>
-        <span>Customers</span>
-    </a>
+            <a href="{% url 'inventory:customer_list' %}" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+            </a>
 
-    <a href="{% url 'inventory:reports' %}" class="menu-link">
-        <i class="fa-solid fa-chart-line"></i>
-        <span>Reports</span>
-    </a>
+            {% if user.is_superuser or user.profile.role == "ADMIN" or user.profile.role == "OWNER" %}
+                <a href="{% url 'inventory:reports' %}" class="menu-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Reports</span>
+                </a>
+            {% endif %}
 
-</div>
+            {% if user.is_superuser or user.profile.role == "ADMIN" %}
+                <p class="menu-heading mt-4">ADMINISTRATION</p>
+
+                <!-- User Management link will be added after creating its URL. -->
+            {% endif %}
+
+        </div>
 
         <div class="sidebar-bottom">
 
             <div class="user-profile">
+
                 <div class="user-avatar">
                     {{ user.username|first|upper }}
                 </div>
 
                 <div class="user-info">
                     <strong>{{ user.username }}</strong>
-                    <small>System User</small>
+
+                    <small>
+                        {% if user.is_superuser %}
+                            Administrator
+                        {% else %}
+                            {{ user.profile.get_role_display }}
+                        {% endif %}
+                    </small>
                 </div>
+
             </div>
 
             <a href="{% url 'inventory:logout' %}" class="logout-link">
@@ -113,6 +130,7 @@
             </div>
 
             <div class="topbar-right">
+
                 <span class="date-display">
                     <i class="fa-regular fa-calendar"></i>
                     {% now "d M Y" %}
@@ -121,6 +139,7 @@
                 <div class="top-avatar">
                     {{ user.username|first|upper }}
                 </div>
+
             </div>
 
         </header>
@@ -130,11 +149,14 @@
             {% if messages %}
                 {% for message in messages %}
                     <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+
                         {{ message }}
 
                         <button type="button"
                                 class="btn-close"
-                                data-bs-dismiss="alert"></button>
+                                data-bs-dismiss="alert">
+                        </button>
+
                     </div>
                 {% endfor %}
             {% endif %}
@@ -150,8 +172,8 @@
 
 {% else %}
 
-{% block auth_content %}
-{% endblock %}
+    {% block auth_content %}
+    {% endblock %}
 
 {% endif %}
 
