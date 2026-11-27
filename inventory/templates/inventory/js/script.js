@@ -1,0 +1,1 @@
+console.log("Smart Inventory System loaded successfully.");
