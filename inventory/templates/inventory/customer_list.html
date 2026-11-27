@@ -1,0 +1,101 @@
+{% extends "inventory/base.html" %}
+
+{% block title %}Customers | SmartStock{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Customers</h2>
+        <p>Manage your customer information.</p>
+    </div>
+
+    <a href="{% url 'inventory:customer_create' %}" class="btn btn-primary">
+        <i class="fa-solid fa-user-plus"></i> Add Customer
+    </a>
+</div>
+
+<div class="table-card">
+
+    <form method="GET" class="search-form">
+
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search customer by name or phone...">
+
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-search"></i> Search
+        </button>
+
+        <a href="{% url 'inventory:customer_list' %}" class="btn btn-light">
+            Clear
+        </a>
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for customer in customers %}
+
+                <tr>
+                    <td><strong>{{ customer.name }}</strong></td>
+                    <td>{{ customer.phone|default:"-" }}</td>
+                    <td>{{ customer.email|default:"-" }}</td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <a href="{% url 'inventory:customer_edit' customer.pk %}"
+                               class="btn btn-sm btn-light">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'inventory:customer_delete' customer.pk %}"
+                                  onsubmit="return confirm('Delete this customer?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn btn-sm btn-light text-danger">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        No customers found. Add your first customer.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

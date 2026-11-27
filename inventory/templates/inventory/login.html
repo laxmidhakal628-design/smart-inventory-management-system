@@ -1,65 +1,86 @@
-{% extends 'inventory/base.html' %}
+{% extends "inventory/base.html" %}
 
-{% block title %}Login | Smart Inventory{% endblock %}
+{% block title %}Login | SmartStock{% endblock %}
 
-{% block content %}
+{% block auth_content %}
 
-<div class="login-container">
+<div class="login-page">
 
-    <div class="login-card">
+    <div class="login-container">
 
-        <div class="text-center mb-4">
-
+        <div class="login-brand">
             <div class="login-icon">
-                <i class="fas fa-boxes"></i>
+                <i class="fa-solid fa-boxes-stacked"></i>
             </div>
 
-            <h2>Smart Inventory</h2>
+            <h2>SmartStock</h2>
 
-            <p>Sales & Management System</p>
+            <p>Smart Inventory & Sales Management System</p>
+        </div>
+
+        <div class="login-card">
+
+            <h3>Welcome Back</h3>
+
+            <p class="login-description">
+                Sign in to access your inventory dashboard.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Username</label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user"></i>
+
+                        <input type="text"
+                               name="username"
+                               placeholder="Enter your username"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               name="password"
+                               id="password"
+                               placeholder="Enter your password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                id="togglePassword">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Sign In
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
 
         </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <div class="alert alert-danger">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endif %}
-
-        <form method="POST">
-
-            {% csrf_token %}
-
-            <div class="mb-3">
-                <label class="form-label">Username</label>
-
-                <input type="text"
-                       name="username"
-                       class="form-control"
-                       placeholder="Enter username"
-                       required>
-            </div>
-
-            <div class="mb-4">
-                <label class="form-label">Password</label>
-
-                <input type="password"
-                       name="password"
-                       class="form-control"
-                       placeholder="Enter password"
-                       required>
-            </div>
-
-            <button type="submit" class="btn btn-primary w-100">
-                Login
-            </button>
-
-        </form>
-
-        <p class="text-center mt-4 text-muted">
-            Smart Inventory Management System
+        <p class="login-footer">
+            © 2026 SmartStock. All rights reserved.
         </p>
 
     </div>

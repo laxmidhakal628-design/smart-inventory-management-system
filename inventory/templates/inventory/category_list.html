@@ -1,0 +1,88 @@
+{% extends "inventory/base.html" %}
+
+{% block title %}Categories | SmartStock{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Categories</h2>
+        <p>Organise your products into categories.</p>
+    </div>
+
+    <a href="{% url 'inventory:category_create' %}" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i> Add Category
+    </a>
+</div>
+
+<div class="table-card">
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th>Total Products</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for category in categories %}
+
+                <tr>
+                    <td><strong>{{ category.category_name }}</strong></td>
+
+                    <td>{{ category.description|default:"No description" }}</td>
+
+                    <td>
+                        <span class="status-badge info">
+                            {{ category.product_count }} Products
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <a href="{% url 'inventory:category_edit' category.pk %}"
+                               class="btn btn-sm btn-light">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'inventory:category_delete' category.pk %}"
+                                  onsubmit="return confirm('Delete this category?');">
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn btn-sm btn-light text-danger">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        No categories available. Add your first category.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

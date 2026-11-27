@@ -1,0 +1,112 @@
+{% extends "inventory/base.html" %}
+
+{% block title %}Inventory | SmartStock{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Inventory Management</h2>
+        <p>Monitor stock quantities and low-stock products.</p>
+    </div>
+
+    <a href="{% url 'inventory:product_list' %}" class="btn btn-primary">
+        <i class="fa-solid fa-box"></i> Manage Products
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+
+            <div>
+                <p>Total Products</p>
+                <h3>{{ products.count }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <div>
+                <p>Low Stock Products</p>
+                <h3>{{ low_stock_count }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="table-card">
+
+    <div class="section-header">
+        <div>
+            <h5>Stock Overview</h5>
+            <p>Current quantity of every product.</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Available Stock</th>
+                    <th>Reorder Level</th>
+                    <th>Stock Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+                    <td><strong>{{ product.name }}</strong></td>
+                    <td>{{ product.sku }}</td>
+                    <td>{{ product.category.category_name }}</td>
+                    <td>{{ product.quantity }}</td>
+                    <td>{{ product.reorder_level }}</td>
+
+                    <td>
+                        {% if product.quantity == 0 %}
+                            <span class="status-badge danger">Out of Stock</span>
+                        {% elif product.quantity <= product.reorder_level %}
+                            <span class="status-badge warning">Low Stock</span>
+                        {% else %}
+                            <span class="status-badge success">Available</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        No inventory records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "inventory/base.html" %}
+
+{% block title %}Sales | SmartStock{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Sales Management</h2>
+        <p>View and manage your sales transactions.</p>
+    </div>
+
+    <a href="{% url 'inventory:sale_create' %}" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i> Create Sale
+    </a>
+</div>
+
+<div class="table-card">
+
+    <div class="section-header">
+        <div>
+            <h5>Sales Transactions</h5>
+            <p>All recorded sales.</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Sale ID</th>
+                    <th>Customer</th>
+                    <th>Sale Date</th>
+                    <th>Created By</th>
+                    <th>Total Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for sale in sales %}
+
+                <tr>
+                    <td><strong>#{{ sale.id }}</strong></td>
+
+                    <td>
+                        {% if sale.customer %}
+                            {{ sale.customer.name }}
+                        {% else %}
+                            Walk-in Customer
+                        {% endif %}
+                    </td>
+
+                    <td>{{ sale.sale_date|date:"d M Y, H:i" }}</td>
+
+                    <td>{{ sale.user.username }}</td>
+
+                    <td>
+                        <strong>{{ sale.total_amount|floatformat:2 }}</strong>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'inventory:sale_detail' sale.pk %}"
+                           class="btn btn-sm btn-light">
+                            <i class="fa-solid fa-eye"></i> View
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        No sales transactions available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

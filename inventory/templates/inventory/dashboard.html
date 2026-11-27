@@ -1,165 +1,314 @@
-{% extends 'inventory/base.html' %}
+{% extends "inventory/base.html" %}
 
-{% block title %}Dashboard | Smart Inventory{% endblock %}
+{% block title %}Dashboard | SmartStock{% endblock %}
 
 {% block content %}
 
-<div class="dashboard-wrapper">
+<div class="page-heading">
 
-    <aside class="sidebar">
+    <div>
+        <h2>Dashboard</h2>
+        <p>Welcome back! Here is your business overview.</p>
+    </div>
 
-        <h3>Smart Inventory</h3>
+    <div class="heading-actions">
+        <button class="btn btn-light" onclick="window.location.reload()">
+            <i class="fa-solid fa-rotate"></i>
+            Refresh
+        </button>
+    </div>
 
-        <hr>
-
-        <a href="/">Dashboard</a>
-        <a href="#">Products</a>
-        <a href="#">Categories</a>
-        <a href="#">Inventory</a>
-        <a href="#">Customers</a>
-        <a href="#">Sales</a>
-        <a href="#">Reports</a>
-
-        <div class="sidebar-bottom">
-            <a href="{% url 'logout' %}">Logout</a>
-        </div>
-
-    </aside>
+</div>
 
 
-    <main class="main-content">
+<!-- SUMMARY CARDS -->
 
-        <div class="topbar">
+<div class="row g-4 dashboard-cards">
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-box"></i>
+            </div>
 
             <div>
-                <h2>Dashboard</h2>
-                <p>Welcome, {{ request.user.username }}</p>
-            </div>
-
-            <div class="user-info">
-                Administrator
+                <p>Total Products</p>
+                <h3>{{ total_products }}</h3>
+                <small>Products registered</small>
             </div>
 
         </div>
 
+    </div>
 
-        <div class="row g-4 mt-2">
 
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <h6>Total Products</h6>
-                    <h2>{{ total_products }}</h2>
-                </div>
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-layer-group"></i>
             </div>
 
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <h6>Categories</h6>
-                    <h2>{{ total_categories }}</h2>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <h6>Customers</h6>
-                    <h2>{{ total_customers }}</h2>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="stat-card">
-                    <h6>Total Sales</h6>
-                    <h2>{{ total_sales }}</h2>
-                </div>
+            <div>
+                <p>Categories</p>
+                <h3>{{ total_categories }}</h3>
+                <small>Product categories</small>
             </div>
 
         </div>
 
+    </div>
 
-        <div class="content-card mt-4">
 
-            <h4>Low Stock Alerts</h4>
+    <div class="col-xl-3 col-md-6">
 
-            <table class="table table-hover">
+        <div class="stat-card">
 
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Available Stock</th>
-                        <th>Reorder Level</th>
-                    </tr>
-                </thead>
+            <div class="stat-icon green">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
 
-                <tbody>
-
-                    {% for product in low_stock_products %}
-
-                    <tr>
-                        <td>{{ product.name }}</td>
-                        <td>{{ product.quantity }}</td>
-                        <td>{{ product.reorder_level }}</td>
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-                        <td colspan="3" class="text-center">
-                            No low-stock products.
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
+            <div>
+                <p>Total Sales</p>
+                <h3>{{ total_sales }}</h3>
+                <small>Recorded transactions</small>
+            </div>
 
         </div>
 
+    </div>
 
-        <div class="content-card mt-4">
 
-            <h4>Recent Sales</h4>
+    <div class="col-xl-3 col-md-6">
 
-            <table class="table table-hover">
+        <div class="stat-card">
 
-                <thead>
-                    <tr>
-                        <th>Sale ID</th>
-                        <th>Date</th>
-                        <th>Customer</th>
-                        <th>Total</th>
-                    </tr>
-                </thead>
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-users"></i>
+            </div>
 
-                <tbody>
-
-                    {% for sale in recent_sales %}
-
-                    <tr>
-                        <td>#{{ sale.id }}</td>
-                        <td>{{ sale.sale_date|date:"d M Y" }}</td>
-                        <td>{{ sale.customer|default:"Walk-in Customer" }}</td>
-                        <td>{{ sale.total_amount }}</td>
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-                        <td colspan="4" class="text-center">
-                            No sales recorded yet.
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
+            <div>
+                <p>Customers</p>
+                <h3>{{ total_customers }}</h3>
+                <small>Registered customers</small>
+            </div>
 
         </div>
 
-    </main>
+    </div>
+
+</div>
+
+
+<!-- BUSINESS OVERVIEW -->
+
+<div class="row g-4 mt-2">
+
+    <div class="col-lg-6">
+
+        <div class="overview-card">
+
+            <div class="section-header">
+                <div>
+                    <h5>Today's Sales</h5>
+                    <p>Sales revenue recorded today</p>
+                </div>
+
+                <div class="small-icon green">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+            </div>
+
+            <h2 class="revenue-value">
+                {{ today_sales|floatformat:2 }}
+            </h2>
+
+            <span class="overview-label">Total sales amount today</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-6">
+
+        <div class="overview-card">
+
+            <div class="section-header">
+                <div>
+                    <h5>Inventory Value</h5>
+                    <p>Current estimated stock value</p>
+                </div>
+
+                <div class="small-icon blue">
+                    <i class="fa-solid fa-warehouse"></i>
+                </div>
+            </div>
+
+            <h2 class="revenue-value">
+                {{ total_inventory_value|floatformat:2 }}
+            </h2>
+
+            <span class="overview-label">Quantity × unit price</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LOW STOCK AND RECENT SALES -->
+
+<div class="row g-4 mt-2">
+
+    <div class="col-lg-5">
+
+        <div class="table-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h5>Low Stock Alerts</h5>
+                    <p>Products requiring attention</p>
+                </div>
+
+                <span class="badge bg-danger">
+                    {{ low_stock_products|length }} Alerts
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in low_stock_products %}
+
+                        <tr>
+                            <td>
+                                <strong>{{ product.name }}</strong>
+                                <br>
+                                <small>{{ product.sku }}</small>
+                            </td>
+
+                            <td>{{ product.quantity }}</td>
+
+                            <td>
+                                <span class="status-badge danger">
+                                    Low Stock
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="3" class="text-center py-4">
+                                <i class="fa-solid fa-circle-check text-success"></i>
+                                <p class="mb-0 mt-2">All products have sufficient stock.</p>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-7">
+
+        <div class="table-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h5>Recent Sales</h5>
+                    <p>Latest sales transactions</p>
+                </div>
+
+                <span class="badge bg-primary">
+                    {{ total_sales }} Sales
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Sale ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for sale in recent_sales %}
+
+                        <tr>
+                            <td>
+                                <strong>#{{ sale.id }}</strong>
+                            </td>
+
+                            <td>
+                                {% if sale.customer %}
+                                    {{ sale.customer.name }}
+                                {% else %}
+                                    Walk-in Customer
+                                {% endif %}
+                            </td>
+
+                            <td>{{ sale.sale_date|date:"d M Y" }}</td>
+
+                            <td>
+                                <strong>{{ sale.total_amount|floatformat:2 }}</strong>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="4" class="text-center py-4">
+                                No sales transactions available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

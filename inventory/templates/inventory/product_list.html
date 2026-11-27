@@ -1,0 +1,108 @@
+{% extends "inventory/base.html" %}
+
+{% block title %}Products | SmartStock{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Products</h2>
+        <p>Manage your products and product information.</p>
+    </div>
+
+    <a href="{% url 'inventory:product_create' %}" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i> Add Product
+    </a>
+</div>
+
+<div class="table-card">
+
+    <form method="GET" class="search-form">
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search by product name or SKU...">
+
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-search"></i> Search
+        </button>
+
+        <a href="{% url 'inventory:product_list' %}" class="btn btn-light">
+            Clear
+        </a>
+    </form>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+                    <td><strong>{{ product.name }}</strong></td>
+                    <td>{{ product.sku }}</td>
+                    <td>{{ product.category.category_name }}</td>
+                    <td>{{ product.unit_price|floatformat:2 }}</td>
+                    <td>{{ product.quantity }}</td>
+
+                    <td>
+                        {% if product.quantity <= product.reorder_level %}
+                            <span class="status-badge danger">Low Stock</span>
+                        {% else %}
+                            <span class="status-badge success">In Stock</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <a href="{% url 'inventory:product_edit' product.pk %}"
+                               class="btn btn-sm btn-light">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'inventory:product_delete' product.pk %}"
+                                  onsubmit="return confirm('Delete this product?');">
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn btn-sm btn-light text-danger">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="text-center py-4">
+                        No products found. Add your first product.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

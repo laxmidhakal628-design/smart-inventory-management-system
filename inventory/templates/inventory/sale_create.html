@@ -1,0 +1,125 @@
+{% extends "inventory/base.html" %}
+
+{% block title %}Create Sale | SmartStock{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Create New Sale</h2>
+        <p>Select products and quantities to record a transaction.</p>
+    </div>
+
+    <a href="{% url 'inventory:sales_list' %}" class="btn btn-light">
+        <i class="fa-solid fa-arrow-left"></i> Back to Sales
+    </a>
+</div>
+
+<div class="form-card">
+
+    <form method="POST" id="saleForm">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Select Customer</label>
+
+            <select name="customer" class="form-control">
+                <option value="">Walk-in Customer</option>
+
+                {% for customer in customers %}
+                    <option value="{{ customer.id }}">
+                        {{ customer.name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <hr>
+
+        <div class="section-header">
+            <div>
+                <h5>Sale Products</h5>
+                <p>Add one or more products to this sale.</p>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-sm" id="addProduct">
+                <i class="fa-solid fa-plus"></i> Add Product
+            </button>
+        </div>
+
+        <div id="saleItems">
+
+            <div class="sale-item-row">
+
+                <div class="sale-field">
+                    <label>Product</label>
+
+                    <select name="product" class="form-control product-select" required>
+                        <option value="">Select Product</option>
+
+                        {% for product in products %}
+                            <option value="{{ product.id }}"
+                                    data-price="{{ product.unit_price }}"
+                                    data-stock="{{ product.quantity }}">
+
+                                {{ product.name }} — Stock: {{ product.quantity }}
+
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="sale-field">
+                    <label>Quantity</label>
+
+                    <input type="number"
+                           name="quantity"
+                           class="form-control quantity-input"
+                           min="1"
+                           value="1"
+                           required>
+                </div>
+
+                <div class="sale-field">
+                    <label>Unit Price</label>
+                    <input type="text" class="form-control price-display" readonly>
+                </div>
+
+                <div class="sale-field">
+                    <label>Subtotal</label>
+                    <input type="text" class="form-control subtotal-display" readonly>
+                </div>
+
+                <button type="button" class="remove-item">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="sale-total">
+            <span>Estimated Total</span>
+            <h3 id="grandTotal">0.00</h3>
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-check"></i> Complete Sale
+            </button>
+
+            <a href="{% url 'inventory:sales_list' %}" class="btn btn-light">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

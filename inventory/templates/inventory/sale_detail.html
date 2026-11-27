@@ -1,0 +1,93 @@
+{% extends "inventory/base.html" %}
+
+{% block title %}Sale Details | SmartStock{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Sale #{{ sale.id }}</h2>
+        <p>Transaction details and purchased products.</p>
+    </div>
+
+    <a href="{% url 'inventory:sales_list' %}" class="btn btn-light">
+        <i class="fa-solid fa-arrow-left"></i> Back to Sales
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="overview-card">
+            <p class="text-muted">Sale Number</p>
+            <h3>#{{ sale.id }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="overview-card">
+            <p class="text-muted">Customer</p>
+
+            <h3>
+                {% if sale.customer %}
+                    {{ sale.customer.name }}
+                {% else %}
+                    Walk-in Customer
+                {% endif %}
+            </h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="overview-card">
+            <p class="text-muted">Sale Date</p>
+            <h3>{{ sale.sale_date|date:"d M Y" }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<div class="table-card">
+
+    <h5 class="mb-4">Purchased Products</h5>
+
+    <div class="table-responsive">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in items %}
+
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unit_price|floatformat:2 }}</td>
+                    <td>{{ item.line_total|floatformat:2 }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="sale-total">
+        <span>Total Amount</span>
+        <h3>{{ sale.total_amount|floatformat:2 }}</h3>
+    </div>
+
+</div>
+
+{% endblock %}
